@@ -1,0 +1,19 @@
+[package]
+name = "ntppacket"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["lib"]
+
+[dependencies]
+chrono = { version = "0.4", optional = true, default-features = false }
+defmt = { version = "1.0.1", optional = true }
+serde = { version = "1.0.228", optional = true, default-features = false, features = ["derive"] }
+thiserror = { version = "2.0.17", default-features = false }
+
+[features]
+default = []
+defmt = ["dep:defmt"]
+derive = ["dep:serde"]
+chrono = ["dep:chrono"]
